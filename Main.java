@@ -19,5 +19,16 @@ public class Main {
         prices.put("Headphones", 30.50);
 
     }
+
+    public static void displayMenu(){
+        System.out.println("====== ONLINE SHOPPING CART ======");
+        System.out.println("\nPress");
+        System.out.println("\t 1. Add item");
+        System.out.println("\t 2. Remove item");
+        System.out.println("\t 3. View cart");
+        System.out.println("\t 4. Update quantity");
+        System.out.println("\t 5. Calculate total");
+        System.out.println("\t 6. Exit");
+    }
     
 }
