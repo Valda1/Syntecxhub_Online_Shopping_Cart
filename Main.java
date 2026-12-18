@@ -1,13 +1,23 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Main {
     public static void main(String[] args) {
 
-        ArrayList<Product> availableProducts = new ArrayList<>();
+        ArrayList<String> availableProducts = new ArrayList<>();
+        ArrayList<String> cart = new ArrayList<>();
 
-        availableProducts.add(new Product("Laptop", 500.00, 10));
-        availableProducts.add(new Product("Mouse", 15.00, 10));
-        availableProducts.add(new Product("Headphones", 30.50, 10));
+        HashMap<String, Integer> cartQuantities = new HashMap<>();
+        HashMap<String, Double> prices = new HashMap<>();
+
+        availableProducts.add("Laptop");
+        availableProducts.add("Mouse");
+        availableProducts.add("Headphones");
+
+        prices.put("Laptop", 500.00);
+        prices.put("Mouse", 15.00);
+        prices.put("Headphones", 30.50);
+
     }
     
 }
