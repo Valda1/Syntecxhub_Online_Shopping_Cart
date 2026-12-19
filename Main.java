@@ -22,7 +22,22 @@ public class Main {
 
         displayMenu();
 
-        int choice = scanner.nextInt();
+        int choice;
+
+        while(true){
+            if(scanner.hasNextInt()){
+                choice = scanner.nextInt();
+
+                if(choice >= 1 && choice <= 6){
+                    break;
+                }else{
+                    System.out.println("Invalid input! Press 1, 2, 3, 4, 5 or 6.");
+                }
+            }else{
+                System.out.println("Invalid input! Press 1, 2, 3, 4, 5 or 6.");
+                scanner.next(); //Consume invalid input
+            }
+        }
 
         switch(choice){
             case 1:
