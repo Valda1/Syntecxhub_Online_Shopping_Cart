@@ -3,14 +3,20 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Main {
+
+    static ArrayList<String> availableProducts = new ArrayList<>();
+    static ArrayList<String> cart = new ArrayList<>();
+
+    static HashMap<String, Integer> cartQuantities = new HashMap<>();
+    static HashMap<String, Double> prices = new HashMap<>();
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        ArrayList<String> availableProducts = new ArrayList<>();
-        ArrayList<String> cart = new ArrayList<>();
+        //ArrayList<String> availableProducts = new ArrayList<>();
+        //ArrayList<String> cart = new ArrayList<>();
 
-        HashMap<String, Integer> cartQuantities = new HashMap<>();
-        HashMap<String, Double> prices = new HashMap<>();
+        //HashMap<String, Integer> cartQuantities = new HashMap<>();
+        //HashMap<String, Double> prices = new HashMap<>();
 
         availableProducts.add("Laptop");
         availableProducts.add("Mouse");
@@ -41,7 +47,7 @@ public class Main {
 
         switch(choice){
             case 1:
-                //addProductToCart();
+                addProductToCart();
                 break;
             case 2:
                 //removeProductFromCart();
@@ -73,6 +79,37 @@ public class Main {
         System.out.println("\t 4. Update quantity");
         System.out.println("\t 5. Calculate total");
         System.out.println("\t 6. Exit");
+    }
+
+    public static void addProductToCart(){
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter the name of the product you want to add to your cart:");
+        String product;
+        int quantity;
+
+        while(true){
+            if(scanner.hasNext()){
+                product = scanner.next();
+
+                if(availableProducts.contains(product)){
+                    cart.add(product);
+                    System.out.println("Enter the quantity:");
+                    if(scanner.hasNextInt()){
+                        quantity = scanner.nextInt();
+                        cartQuantities.put(product, quantity);
+                        System.out.println("Product successfully added to your cart!");
+                        break;
+                    }else{
+                        System.out.println("Ivalid quantity. Try again!");
+                        break;
+                    }
+                }else{
+                    System.out.println("Sorry, this product is not available.");
+                    break;
+                }
+            }
+        }
     }
     
 }
