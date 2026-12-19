@@ -1,8 +1,10 @@
+import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Main {
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
         ArrayList<String> availableProducts = new ArrayList<>();
         ArrayList<String> cart = new ArrayList<>();
@@ -17,6 +19,33 @@ public class Main {
         prices.put("Laptop", 500.00);
         prices.put("Mouse", 15.00);
         prices.put("Headphones", 30.50);
+
+        displayMenu();
+
+        int choice = scanner.nextInt();
+
+        switch(choice){
+            case 1:
+                //addProductToCart();
+                break;
+            case 2:
+                //removeProductFromCart();
+                break;
+            case 3:
+                //viewCart();
+                break;
+            case 4:
+                //updateQuatity();
+                break;
+            case 5:
+                //calculateTotal();
+                break;
+            case 6:
+                //exit();
+                break;
+            default:
+                System.out.println("Invalid input! Press 1, 2, 3, 4, 5 or 6.");
+            }
 
     }
 
