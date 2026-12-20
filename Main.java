@@ -54,7 +54,7 @@ public class Main {
                 //updateQuatity();
                 break;
             case 5:
-                //calculateTotal();
+                calculateTotal();
                 break;
             case 6:
                 System.out.println("Goodbye!");
@@ -133,6 +133,20 @@ public class Main {
             }
         }
 
+    }
+
+    public static void calculateTotal(){
+        double total = 0;
+
+        for(String product : cart){
+            double price = prices.get(product);
+            int quantity = cartQuantities.get(product);
+
+            total += price * quantity;
+        }
+
+        System.out.println("Total price: " + total + " EUR");
+        System.out.println("");
     }
     
 }
