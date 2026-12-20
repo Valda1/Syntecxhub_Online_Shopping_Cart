@@ -50,7 +50,7 @@ public class Main {
                 addProductToCart();
                 break;
             case 2:
-                //removeProductFromCart();
+                removeProductFromCart();
                 break;
             case 3:
                 //viewCart();
@@ -62,7 +62,7 @@ public class Main {
                 //calculateTotal();
                 break;
             case 6:
-                //exit();
+                System.out.println("Goodbye!");
                 break;
             default:
                 System.out.println("Invalid input! Press 1, 2, 3, 4, 5 or 6.");
@@ -99,7 +99,9 @@ public class Main {
                         quantity = scanner.nextInt();
                         cartQuantities.put(product, quantity);
                         System.out.println("Product successfully added to your cart!");
-                        break;
+                        System.out.println("");
+                        displayMenu();
+                        //break;
                     }else{
                         System.out.println("Ivalid quantity. Try again!");
                         break;
@@ -110,6 +112,33 @@ public class Main {
                 }
             }
         }
+    }
+
+    public static void removeProductFromCart(){
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter the name of the product you want to remove from your cart:");
+        String product;
+
+        while(true){
+            if(scanner.hasNext()){
+                product = scanner.next();
+                cart.add("Laptop");
+
+                if(cart.contains(product)){
+                    cart.remove(product);
+                    cartQuantities.remove(product);
+                    System.out.println("Product successfully removed from your cart!");
+                    System.out.println("");
+                    displayMenu();
+                    //break;
+                }else{
+                    System.out.println("Sorry, this product is not in your cart.");
+                    break;
+                }
+            }
+        }
+
     }
     
 }
