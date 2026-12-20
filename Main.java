@@ -12,12 +12,6 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        //ArrayList<String> availableProducts = new ArrayList<>();
-        //ArrayList<String> cart = new ArrayList<>();
-
-        //HashMap<String, Integer> cartQuantities = new HashMap<>();
-        //HashMap<String, Double> prices = new HashMap<>();
-
         availableProducts.add("Laptop");
         availableProducts.add("Mouse");
         availableProducts.add("Headphones");
@@ -26,26 +20,27 @@ public class Main {
         prices.put("Mouse", 15.00);
         prices.put("Headphones", 30.50);
 
-        displayMenu();
-
-        int choice;
-
         while(true){
-            if(scanner.hasNextInt()){
-                choice = scanner.nextInt();
+            displayMenu();
 
-                if(choice >= 1 && choice <= 6){
-                    break;
+            int choice;
+
+            while(true){
+                if(scanner.hasNextInt()){
+                    choice = scanner.nextInt();
+
+                    if(choice >= 1 && choice <= 6){
+                        break;
+                    }else{
+                        System.out.println("Invalid input! Press 1, 2, 3, 4, 5 or 6.");
+                    }
                 }else{
                     System.out.println("Invalid input! Press 1, 2, 3, 4, 5 or 6.");
+                    scanner.next(); //Consume invalid input
                 }
-            }else{
-                System.out.println("Invalid input! Press 1, 2, 3, 4, 5 or 6.");
-                scanner.next(); //Consume invalid input
             }
-        }
 
-        switch(choice){
+            switch(choice){
             case 1:
                 addProductToCart();
                 break;
@@ -63,10 +58,12 @@ public class Main {
                 break;
             case 6:
                 System.out.println("Goodbye!");
-                break;
+                return;
             default:
                 System.out.println("Invalid input! Press 1, 2, 3, 4, 5 or 6.");
             }
+
+        }
 
     }
 
@@ -100,8 +97,7 @@ public class Main {
                         cartQuantities.put(product, quantity);
                         System.out.println("Product successfully added to your cart!");
                         System.out.println("");
-                        displayMenu();
-                        //break;
+                        break;
                     }else{
                         System.out.println("Ivalid quantity. Try again!");
                         break;
@@ -123,15 +119,13 @@ public class Main {
         while(true){
             if(scanner.hasNext()){
                 product = scanner.next();
-                cart.add("Laptop");
 
                 if(cart.contains(product)){
                     cart.remove(product);
                     cartQuantities.remove(product);
                     System.out.println("Product successfully removed from your cart!");
                     System.out.println("");
-                    displayMenu();
-                    //break;
+                    break;
                 }else{
                     System.out.println("Sorry, this product is not in your cart.");
                     break;
